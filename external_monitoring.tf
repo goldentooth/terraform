@@ -2,7 +2,7 @@
 #
 # Route53 health checks probe each endpoint from multiple AWS regions, so
 # we get the internet's view rather than an in-cluster one (an in-cluster
-# probe would have reported wiz6 healthy while it resolved to a private
+# probe once reported a service healthy while it resolved to a private
 # VIP). A CloudWatch alarm per check notifies an SNS topic, so the alert
 # travels a path that does NOT depend on the cluster being reachable.
 #
@@ -19,7 +19,6 @@ locals {
   # service key -> public FQDN to probe over HTTPS.
   monitored_services = {
     pds  = "pds.goldentooth.net"
-    wiz6 = "wiz6.goldentooth.net"
   }
 }
 
