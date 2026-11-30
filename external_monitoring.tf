@@ -18,7 +18,7 @@ variable "alert_email" {
 locals {
   # service key -> public FQDN to probe over HTTPS.
   monitored_services = {
-    pds  = "pds.goldentooth.net"
+    pds = "pds.goldentooth.net"
   }
 }
 
